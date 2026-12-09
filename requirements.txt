@@ -1,0 +1,8 @@
+# CPU data pipeline and tests. GPU training is an isolated Linux environment.
+numpy==1.26.4
+Pillow==11.2.1
+opencv-python-headless==4.11.0.86
+ImageHash==4.3.2
+PyYAML==6.0.2
+pytest==8.3.5
+ruff==0.11.13

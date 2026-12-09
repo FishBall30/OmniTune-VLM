@@ -1,0 +1,7 @@
+mode: tokens
+budget: 1000000
+seed: 42
+ratios:
+  domain: 0.6
+  general: 0.2
+  text: 0.2

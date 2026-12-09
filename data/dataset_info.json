@@ -1,0 +1,7 @@
+{
+  "omnitune_stage1_align": {"file_name": "stage1.json", "formatting": "sharegpt", "columns": {"messages": "conversations", "images": "images"}},
+  "omnitune_pure": {"file_name": "pure.json", "formatting": "sharegpt", "columns": {"messages": "conversations", "images": "images"}},
+  "omnitune_balanced": {"file_name": "balanced.json", "formatting": "sharegpt", "columns": {"messages": "conversations", "images": "images"}},
+  "omnitune_validation": {"file_name": "validation.json", "formatting": "sharegpt", "columns": {"messages": "conversations", "images": "images"}},
+  "omnitune_dpo": {"file_name": "dpo.json", "formatting": "sharegpt", "ranking": true, "columns": {"messages": "conversations", "images": "images", "chosen": "chosen", "rejected": "rejected"}}
+}

@@ -1,0 +1,27 @@
+{
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "torch": "2.15.0",
+    "transformers": null,
+    "llamafactory": null,
+    "deepspeed": null,
+    "peft": null
+  },
+  "blockers": [
+    "Pinned DeepSpeed profile requires Linux",
+    "Current PyTorch cannot use CUDA",
+    "Missing llamafactory",
+    "Missing deepspeed"
+  ],
+  "gpu": {
+    "exit_code": 0,
+    "stdout": "name, memory.total [MiB], driver_version\nNVIDIA GeForce RTX 5070 Ti Laptop GPU, 12227 MiB, 591.86",
+    "stderr": ""
+  },
+  "disk_free_gib": 338.1180992126465,
+  "budget_cny": 120,
+  "api_reserve_cny": 0,
+  "hourly_quote_cny": null,
+  "max_gpu_hours": null,
+  "status": "blocked"
+}
