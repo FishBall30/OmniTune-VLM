@@ -12,7 +12,8 @@ jobs:
         with:
           python-version: '3.11'
           cache: pip
-      - run: python -m pip install -r requirements.txt
+      - run: python -m pip install -r requirements-data.txt
+      - run: python -c "from datasets import Dataset; data = Dataset.from_dict({'value':[1,2]}); assert data[1]['value'] == 2"
       - run: python -m pip install -r requirements-exercises.txt --index-url https://download.pytorch.org/whl/cpu
       - run: python -m ruff check data_pipeline scripts eval tests exercises
       - run: python -m pytest -q

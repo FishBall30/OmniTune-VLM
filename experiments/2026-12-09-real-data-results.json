@@ -1,0 +1,191 @@
+{
+  "created_utc": "2026-12-09T03:46:11.390642+00:00",
+  "evidence_tier": "real_public_data_cpu_preprocessing_no_model_weights",
+  "third_party_assets_published": false,
+  "sources": [
+    {
+      "dataset": "HuggingFaceM4/ChartQA",
+      "revision": "b605b6e08b57faf4359aeb2fe6a3ca595f99b6c5",
+      "downloaded": 800,
+      "accepted": 800,
+      "license_card": "gpl-3.0",
+      "records_sha256": "f3e9814e1d75c9e7c5cc17ae340f215d847459b2ee21970c059a4c7113edabe7",
+      "clean_sha256": "0574a025f9ce70ef8ba0a7c0fbe2400334bae7ae4fca2bd070975d687cd92ad7"
+    },
+    {
+      "dataset": "openai/gsm8k",
+      "revision": "740312add88f781978c0658806c59bc2815b9866",
+      "downloaded": 400,
+      "license_card": "mit",
+      "records_sha256": "7b570dad78c7ccc4063e96f76cb7af7b73139b567cd797edebcffd3391a8b616"
+    },
+    {
+      "dataset": "liuhaotian/LLaVA-Instruct-150K",
+      "revision": "9d451dc7629cfe0469f6ae4432b765cd603d5fcb",
+      "file": "detail_23k.json",
+      "annotation_file_sha256": "e6e0ab72875de62410ed0b85e619efc8ebbb2f1469a110648009d49105ac01c0",
+      "subset_annotation_sha256": "77520177303797c6a78591cee882521024f2eb3ba04e261b835cdcc0eb6f314d",
+      "requested_images": 400,
+      "downloaded_images": 133,
+      "accepted": 133,
+      "records_sha256": "a8c3b4350e761118c1ff6e897cd3df11f009d1c0718d33c59d01c18e0e05e687",
+      "license_card": "cc-by-4.0 plus referenced OpenAI terms; COCO images retain original rights and Flickr conditions",
+      "card": "https://huggingface.co/datasets/liuhaotian/LLaVA-Instruct-150K/blob/9d451dc7629cfe0469f6ae4432b765cd603d5fcb/README.md",
+      "image_terms": "https://cocodataset.org/dataset/termsofuse.htm",
+      "https_attempt_downloaded": 0,
+      "https_failure_type": "certificate hostname mismatch",
+      "official_http_received_bytes": 22766064,
+      "official_http_seconds": 92.79699999999139,
+      "image_download_audit_sha256": "6ca5cec1fc736c22732bf5d627dae6e6b51531cd8adf04f411db70a8b3ad5546"
+    }
+  ],
+  "total_accepted_records": 1333,
+  "split_seed": 42,
+  "split_counts": {
+    "train": 1083,
+    "validation": 100,
+    "test": 150
+  },
+  "source_counts": {
+    "train": {
+      "general": 96,
+      "text": 321,
+      "domain": 666
+    },
+    "validation": {
+      "domain": 54,
+      "text": 32,
+      "general": 14
+    },
+    "test": {
+      "domain": 80,
+      "text": 47,
+      "general": 23
+    }
+  },
+  "disjoint_intersection_sizes": {
+    "train_validation": {
+      "id": 0,
+      "group_id": 0,
+      "asset_sha256": 0,
+      "dedup_group": 0
+    },
+    "train_test": {
+      "id": 0,
+      "group_id": 0,
+      "asset_sha256": 0,
+      "dedup_group": 0
+    },
+    "validation_test": {
+      "id": 0,
+      "group_id": 0,
+      "asset_sha256": 0,
+      "dedup_group": 0
+    }
+  },
+  "split_file_sha256": {
+    "train": "fd3f2571d7894cb41156802efeb76e73cf1e3a4e9d1bdb9c6391f37671cad2cb",
+    "validation": "739e8f59155169714decf8e505ffd268cb4df6481596dc1d2a3994f0a826ea30",
+    "test": "e5b57ac4053b147daf61714c15ae6ce2f4e62ac9d91e6e284b651ad7f71004a3"
+  },
+  "processor": {
+    "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+    "max_pixels": 262144,
+    "cutoff_len": 2048,
+    "counted_training_records": 1083,
+    "excluded_long_records": 0,
+    "total_input_tokens": 245643,
+    "by_source": {
+      "domain": {
+        "records": 666,
+        "input_tokens": 135986,
+        "minimum_tokens": 101,
+        "maximum_tokens": 378
+      },
+      "general": {
+        "records": 96,
+        "input_tokens": 43806,
+        "minimum_tokens": 356,
+        "maximum_tokens": 522
+      },
+      "text": {
+        "records": 321,
+        "input_tokens": 65851,
+        "minimum_tokens": 94,
+        "maximum_tokens": 459
+      }
+    },
+    "input_vs_supervision": "Processor-expanded complete input tokens, NOT LLaMA-Factory assistant-only supervised tokens",
+    "model_weights_downloaded": false
+  },
+  "mixtures": {
+    "pure": {
+      "mode": "tokens",
+      "target_budget": 1000000,
+      "actual_budget": 1000083,
+      "target_ratios": {
+        "domain": 1.0,
+        "general": 0.0,
+        "text": 0.0
+      },
+      "actual_ratios": {
+        "domain": 1.0
+      },
+      "sample_count": 4902,
+      "unique_ids": 666,
+      "replacement_sampling": true,
+      "input_sha256": "79b793beb88b1c1b0942499d5a5ad8886bbb79b0f699348754b440ba7e7aa13d",
+      "config_sha256": "758af6ea8e7239a093ebe00b48bb7a821901fbde171a197bc4aa56fe518a653e",
+      "output_sha256": "ea8e9947baaca437757fdec8984a3546f64122f7093dfe1e647d6a9e423f5b4f"
+    },
+    "balanced": {
+      "mode": "tokens",
+      "target_budget": 1000000,
+      "actual_budget": 1000526,
+      "target_ratios": {
+        "domain": 0.6,
+        "general": 0.2,
+        "text": 0.2
+      },
+      "actual_ratios": {
+        "domain": 0.5998095002028933,
+        "general": 0.20020769075466305,
+        "text": 0.19998280904244367
+      },
+      "sample_count": 4361,
+      "unique_ids": 1083,
+      "replacement_sampling": true,
+      "input_sha256": "79b793beb88b1c1b0942499d5a5ad8886bbb79b0f699348754b440ba7e7aa13d",
+      "config_sha256": "7dbd4183761f810c604bdb333f0c0fe22fc3186b738f6469702c951769db13c8",
+      "output_sha256": "6da18942c892860be8f0761cdc0c3060ee7e39318a697e6ebe7be2393efa8c04"
+    }
+  },
+  "environment": {
+    "datasets": "3.6.0",
+    "pyarrow": "20.0.0",
+    "pandas": "2.2.3",
+    "huggingface-hub": "0.31.4",
+    "numpy": "1.26.4",
+    "Pillow": "11.2.1",
+    "opencv-python-headless": "4.11.0.86",
+    "ImageHash": "4.3.2",
+    "PyYAML": "6.0.2",
+    "transformers": "4.51.3",
+    "tokenizers": "0.21.1",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2"
+  },
+  "local_artifact_paths": {
+    "splits": "data/splits/real_three_source_20261209",
+    "llamafactory_data": "data/processed/real_three_source_20261209"
+  },
+  "limits": [
+    "Only 133/400 requested general images obtained in bounded HTTP window; no synthetic replacement.",
+    "Short real videos, CLIP semantic filtering, recaption, human-verified DPO, actual VLM training and inference remain unexecuted.",
+    "First-N and successful-download selection are biased slices, not representative benchmark samples.",
+    "Earlier domain/text split is an intermediate artifact; use only the final three-source split for future experiments.",
+    "Raw assets, annotations and failed download per-image audits remain local and are not relicensed or redistributed.",
+    "Per-image HTTP bytes measured; total network wire bytes for other tools were not instrumented."
+  ]
+}

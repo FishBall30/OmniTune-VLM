@@ -1,0 +1,115 @@
+{
+  "created_utc": "2026-12-09T03:50:08.611148+00:00",
+  "evidence_tier": "real_public_video_asset_cpu_preprocessing_no_model",
+  "source_type": "NASA scientific visualization animation, not live action footage",
+  "source_url": "https://svs.gsfc.nasa.gov/4129/",
+  "license_url": "https://svs.gsfc.nasa.gov/help/",
+  "license_basis": "NASA SVS public domain unless otherwise noted; visual-only pilot; no exception noted for selected visual asset",
+  "credit": "NASA Scientific Visualization Studio",
+  "video": {
+    "url": "https://svs.gsfc.nasa.gov/vis/a000000/a004100/a004129/right_360p30.mp4",
+    "http_status": 200,
+    "bytes": 2381993,
+    "sha256": "96369a8e98fd88ef0da8ce19c380a15dabb88fc9da948320453be2956d1b3f34",
+    "local_path": "data\\raw\\video_pilot_nasa_20261209\\right_360p30.mp4",
+    "width": 640,
+    "height": 360,
+    "fps": 30.0,
+    "frame_count": 1801,
+    "duration_seconds": 60.03333333333333
+  },
+  "source_page_sha256": "d288ae9616cccae4bdea3b26cd1d4a0d1e19443552bcbd05d230298f598866b1",
+  "license_page_sha256": "dc95ab0266328772de8c7370e980c859a67ea56017210650fae830a6f40d6b03",
+  "selected_frames": [
+    {
+      "timestamp_sec": 0.0,
+      "frame_index": 0,
+      "sha256": "a262fbdb16a33f5aa03de71b0dd3067f0ddd5c6c3cb99e4f38e6119818efff66"
+    },
+    {
+      "timestamp_sec": 12.0,
+      "frame_index": 360,
+      "sha256": "d86271fef8c1b29a54c7f4f15f0f07fa0cb43b881c4e9acb867a92befd08c216"
+    },
+    {
+      "timestamp_sec": 17.0,
+      "frame_index": 510,
+      "sha256": "a77e21347b65ef4f7dfafefad967be3713d36166944378d0a3199dd87e37e098"
+    },
+    {
+      "timestamp_sec": 17.5,
+      "frame_index": 525,
+      "sha256": "cf0c6d12645be67ed52e88e2e337d7b23ac000df55590bcecb37a1a34786eb55"
+    },
+    {
+      "timestamp_sec": 18.0,
+      "frame_index": 540,
+      "sha256": "025ce4df6b1a29248c1252d8dfa776b1ff68fbd34fb7cb68672e274038f0eb80"
+    },
+    {
+      "timestamp_sec": 24.0,
+      "frame_index": 720,
+      "sha256": "8504aac89be408653386664346c7acd230a647d90f66566bc0c339e1e2296e59"
+    },
+    {
+      "timestamp_sec": 36.0,
+      "frame_index": 1080,
+      "sha256": "41b72c9e43de9b8a243403577acc636bc04da03edd4864b6e40fc5786a9398fe"
+    },
+    {
+      "timestamp_sec": 37.5,
+      "frame_index": 1125,
+      "sha256": "dec8443827d40ffd9ad6dfb28956ccdf67d149ae11787c4ae1aab254b2d173a9"
+    },
+    {
+      "timestamp_sec": 44.0,
+      "frame_index": 1320,
+      "sha256": "56a2d96439a0501b3e104391fdaee46dbc964c8e537b72ae4aa9490add059ab6"
+    },
+    {
+      "timestamp_sec": 47.0,
+      "frame_index": 1410,
+      "sha256": "9dbd748a4b8d161f4fb9b7cfe4ca26417b4c14964c33ce9905d911fbc07096a0"
+    },
+    {
+      "timestamp_sec": 48.0,
+      "frame_index": 1440,
+      "sha256": "67a193b3b80341f9e1e6e558b81256b8f23e82a4c8c8ac306aeff8b21ca6c01c"
+    },
+    {
+      "timestamp_sec": 60.0,
+      "frame_index": 1800,
+      "sha256": "7316641149b42b73c1c6bda9251707cc663cec324910ff44c066ed6019a6ed3f"
+    }
+  ],
+  "representation": "timestamped_multi_image_not_native_temporal_mrope",
+  "annotation": "This NASA visualization shows a gray, cratered lunar surface beneath black space. At 0 seconds a small blue-white sliver is visible at the far right horizon. At 24 seconds a small blue-white Earth is visible just above the horizon near the center-right. In the sampled 60-second frame the Earth is no longer visible; the cratered foreground remains. This description is based on inspected sampled frames, not a claim of live camera footage.",
+  "annotation_provenance": {
+    "type": "assistant_visual_review",
+    "reviewed_timestamps_sec": [
+      0,
+      24,
+      60
+    ],
+    "human_reviewed": false,
+    "training_approved": false
+  },
+  "record_sha256": "22db5d4726c6ca19603e9388b5dc7c667599e3cc9fb52bddce6e3e2b4e74160a",
+  "local_record": "data\\raw\\video_pilot_nasa_20261209\\pilot.jsonl",
+  "video_count": 1,
+  "segments_created": 0,
+  "planned_video_target": [
+    100,
+    200
+  ],
+  "target_met": false,
+  "mixed_into_frozen_three_source_split": false,
+  "model_training_or_inference_executed": false,
+  "limitations": [
+    "Single NASA scientific visualization; not real camera footage or representative video training corpus.",
+    "Only 0,24,60 second sampled images visually inspected by assistant; pending human annotation review; not approved for training.",
+    "No audio processing. No native video temporal M-RoPE pipeline validation.",
+    "Third-party source video and frame assets remain in ignored local data directory.",
+    "The earlier three-source data report excludes this later independent pilot."
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "recorded_at": "2026-12-09T03:37:52Z",
+  "scope": "Native Windows local GPU smoke preparation",
+  "status": "stopped_before_installation",
+  "reason": "Physical RAM availability below preflight floor",
+  "available_ram_gib": 0.397,
+  "total_ram_gib": 15.467,
+  "free_disk_gib": 337.375,
+  "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "free_vram_mib": 11944,
+  "cuda_torch_installed": false,
+  "isolated_venv_created": false,
+  "model_weights_downloaded_bytes": 0,
+  "gpu_matrix_executed": false,
+  "qwen_inference_executed": false,
+  "user_processes_closed": false,
+  "script_syntax_check": "passed",
+  "next_condition": "Free approximately 5-6 GiB RAM, then start a fresh explicitly bounded attempt",
+  "not_evidence_of": [
+    "DeepSpeed",
+    "multi-stage training",
+    "vLLM serving",
+    "model accuracy"
+  ]
+}

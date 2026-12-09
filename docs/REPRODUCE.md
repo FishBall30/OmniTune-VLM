@@ -14,6 +14,10 @@ python -m scripts.record_run --label synthetic-integration -- python -m scripts.
 
 合成图像是随机纹理，用于验证文件/去重/分组/采样/编码通路；其固定 `token_count=100` 是测试成本而非处理器输出。它不进入真实数据集，不能用于报告多模态模型效果。
 
+真实数据下载使用独立环境并安装 `python -m pip install -r requirements-data.txt`。2026-12-09 实测发现 `datasets==3.6.0` 自动解析到较新 PyArrow 时可出现 NumPy ABI 运行错误，而 `pip check` 仍不报告冲突；因此固定已验证的 PyArrow 20.0.0、Pandas 2.2.3、Hugging Face Hub 0.31.4。失败日志保留，安装成功不等于运行成功。
+
+CPU processor 计数另装 `python -m pip install -r requirements-processor.txt`，并先按平台安装相互匹配的 `torch/torchvision`。本次实际计数环境继承本机 `torch==2.15.0+cpu / torchvision==0.29.2+cpu`，使用 `transformers==4.51.3 / tokenizers==0.21.1`；这是运行记录，不代表这些组件已在全新 Linux 环境重新安装验收。CI 的基础模块使用独立的 Torch 2.6.0 profile。两种环境不可混称同一环境；计数只加载模型 processor/config/tokenizer，不下载权重。
+
 ## 2. 接入 Linux GPU 后先做环境检查
 
 总预算上限 120 元。先核对已消费金额、实例实时单价、存储/网络费用与剩余额度；API reserve 默认 0，不启动收费 Recaption。不要把原规划的估算单价当作当前报价。不要自动购买或续费实例。
@@ -72,6 +76,14 @@ python -m data_pipeline.mix_dataset mix data/splits/train_counted.jsonl configs/
 
 ## 5. 先审计，再跑单步，再扩大
 
+本机已经产出真实小切片：`data/splits/real_three_source_20261209` 和 `data/processed/real_three_source_20261209`，它们在 Git 忽略范围内，不会随 clone 下载。2026-12-09 已通过下列真实资产路径与配置预检（不加载模型、不训练）：
+
+```bash
+python -m scripts.train configs/stage1_align.yaml --set dataset_dir=data/processed/real_three_source_20261209 --set model_revision=66285546d2b821cf421d4f5eb2576359d3770cd3 --dry-run
+```
+
+后续阶段也显式传入同一 `dataset_dir`。迁移到 Linux 时，JSON 中的 Windows 图像绝对路径必须映射至实际目标目录，并重验原始资产哈希、记录 ID 和分区交集；不能把本机 dry-run 通过当作远端路径或训练已通过。三源分区已冻结，之前的两源分区只是中间处理记录，不能用于后续对照。
+
 ```bash
 python -m scripts.train configs/stage1_align.yaml --dry-run
 python -m scripts.record_run --label stage1-audit -- python -m scripts.audit_training configs/stage1_align.yaml experiments/stage1-audit.json
@@ -98,10 +110,12 @@ bash scripts/export_sft.sh balanced artifacts/stage2_balanced_merged
 
 ```bash
 bash scripts/export_sft.sh "$SELECTED_VARIANT" artifacts/stage2_selected_merged
-python -m data_pipeline.generate_dpo_candidates data/splits/train.jsonl data/raw/dpo --model artifacts/stage2_selected_merged --limit 250
+python -m data_pipeline.generate_dpo_candidates data/splits/train.jsonl data/raw/dpo --model artifacts/stage2_selected_merged --limit 50 --num-candidates 5 --seed 42 --temperature 0.7
 ```
 
 检查每个原图和问答，将正确选择写入 candidates_to_review.jsonl；只有真正核实后填 `review_status=approved`、reviewer 与 evidence。模糊图的回答可能仍然正确；原图模型输出也可能错误，不可自动按来源决定偏好。
+
+上例最多产生 50 个源问题 × 5 个采样候选，**不是已经获得250对合格偏好**。`chosen` 初始为原图 policy 采样，`reference_annotation` 保留原数据标注供审阅；两者都不是自动正确。每个源问题的 RNG 种子由基础种子与 source ID 派生，原图与模糊图共享对应种子，并记录模型/参数/候选索引/错误。真实多候选调用显式设置温度和 `num_return_sequences`；默认评测仍为 greedy。每个问题最多导出一对偏好，人工需要从候选中选择；若要最终250个不同问题，须扩展真实审核范围，不能把5次采样当作5个独立任务。该编排已经单位测试，真实模型候选生成未执行。
 
 ```bash
 python -m data_pipeline.build_dpo_pairs data/raw/dpo/candidates_to_review.jsonl data/processed/dpo.json --held-out data/splits/validation.jsonl data/splits/test.jsonl

@@ -1,0 +1,108 @@
+{
+  "created_utc": "2026-12-09T03:49:11.397653+00:00",
+  "urls": {
+    "source": "https://svs.gsfc.nasa.gov/4129/",
+    "license": "https://svs.gsfc.nasa.gov/help/",
+    "video": "https://svs.gsfc.nasa.gov/vis/a000000/a004100/a004129/right_360p30.mp4"
+  },
+  "source_type": "NASA scientific visualization animation, not live action footage",
+  "license_basis": "NASA SVS public domain unless otherwise noted; visual-only pilot; no exception noted for selected visual asset",
+  "credit": "NASA Scientific Visualization Studio",
+  "downloads": {
+    "source": {
+      "url": "https://svs.gsfc.nasa.gov/4129/",
+      "http_status": 200,
+      "bytes": 148934,
+      "sha256": "d288ae9616cccae4bdea3b26cd1d4a0d1e19443552bcbd05d230298f598866b1",
+      "local_path": "data\\raw\\video_pilot_nasa_20261209\\source.html"
+    },
+    "license": {
+      "url": "https://svs.gsfc.nasa.gov/help/",
+      "http_status": 200,
+      "bytes": 70276,
+      "sha256": "dc95ab0266328772de8c7370e980c859a67ea56017210650fae830a6f40d6b03",
+      "local_path": "data\\raw\\video_pilot_nasa_20261209\\license.html"
+    },
+    "video": {
+      "url": "https://svs.gsfc.nasa.gov/vis/a000000/a004100/a004129/right_360p30.mp4",
+      "http_status": 200,
+      "bytes": 2381993,
+      "sha256": "96369a8e98fd88ef0da8ce19c380a15dabb88fc9da948320453be2956d1b3f34",
+      "local_path": "data\\raw\\video_pilot_nasa_20261209\\right_360p30.mp4"
+    }
+  },
+  "frames": [
+    {
+      "path": "D:\\learning\\interview_prep\\mllm_prep\\OmniTune-VLM\\data\\raw\\video_pilot_nasa_20261209\\preview_frames\\frame_00000000.jpg",
+      "timestamp_sec": 0.0,
+      "frame_index": 0,
+      "scene_score": 0.0
+    },
+    {
+      "path": "D:\\learning\\interview_prep\\mllm_prep\\OmniTune-VLM\\data\\raw\\video_pilot_nasa_20261209\\preview_frames\\frame_00000360.jpg",
+      "timestamp_sec": 12.0,
+      "frame_index": 360,
+      "scene_score": 0.03370474828357002
+    },
+    {
+      "path": "D:\\learning\\interview_prep\\mllm_prep\\OmniTune-VLM\\data\\raw\\video_pilot_nasa_20261209\\preview_frames\\frame_00000510.jpg",
+      "timestamp_sec": 17.0,
+      "frame_index": 510,
+      "scene_score": 0.04966371526463303
+    },
+    {
+      "path": "D:\\learning\\interview_prep\\mllm_prep\\OmniTune-VLM\\data\\raw\\video_pilot_nasa_20261209\\preview_frames\\frame_00000525.jpg",
+      "timestamp_sec": 17.5,
+      "frame_index": 525,
+      "scene_score": 0.04819162652829435
+    },
+    {
+      "path": "D:\\learning\\interview_prep\\mllm_prep\\OmniTune-VLM\\data\\raw\\video_pilot_nasa_20261209\\preview_frames\\frame_00000540.jpg",
+      "timestamp_sec": 18.0,
+      "frame_index": 540,
+      "scene_score": 0.04801377727481582
+    },
+    {
+      "path": "D:\\learning\\interview_prep\\mllm_prep\\OmniTune-VLM\\data\\raw\\video_pilot_nasa_20261209\\preview_frames\\frame_00000720.jpg",
+      "timestamp_sec": 24.0,
+      "frame_index": 720,
+      "scene_score": 0.04235114479710025
+    },
+    {
+      "path": "D:\\learning\\interview_prep\\mllm_prep\\OmniTune-VLM\\data\\raw\\video_pilot_nasa_20261209\\preview_frames\\frame_00001080.jpg",
+      "timestamp_sec": 36.0,
+      "frame_index": 1080,
+      "scene_score": 0.04021748202318799
+    },
+    {
+      "path": "D:\\learning\\interview_prep\\mllm_prep\\OmniTune-VLM\\data\\raw\\video_pilot_nasa_20261209\\preview_frames\\frame_00001125.jpg",
+      "timestamp_sec": 37.5,
+      "frame_index": 1125,
+      "scene_score": 0.051290088507455256
+    },
+    {
+      "path": "D:\\learning\\interview_prep\\mllm_prep\\OmniTune-VLM\\data\\raw\\video_pilot_nasa_20261209\\preview_frames\\frame_00001320.jpg",
+      "timestamp_sec": 44.0,
+      "frame_index": 1320,
+      "scene_score": 0.04967116668571872
+    },
+    {
+      "path": "D:\\learning\\interview_prep\\mllm_prep\\OmniTune-VLM\\data\\raw\\video_pilot_nasa_20261209\\preview_frames\\frame_00001410.jpg",
+      "timestamp_sec": 47.0,
+      "frame_index": 1410,
+      "scene_score": 0.0490107662620959
+    },
+    {
+      "path": "D:\\learning\\interview_prep\\mllm_prep\\OmniTune-VLM\\data\\raw\\video_pilot_nasa_20261209\\preview_frames\\frame_00001440.jpg",
+      "timestamp_sec": 48.0,
+      "frame_index": 1440,
+      "scene_score": 0.045243647826371795
+    },
+    {
+      "path": "D:\\learning\\interview_prep\\mllm_prep\\OmniTune-VLM\\data\\raw\\video_pilot_nasa_20261209\\preview_frames\\frame_00001800.jpg",
+      "timestamp_sec": 60.0,
+      "frame_index": 1800,
+      "scene_score": 0.04933710495574545
+    }
+  ]
+}

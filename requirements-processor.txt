@@ -1,0 +1,5 @@
+# Install a platform-matched torch/torchvision pair separately before this profile.
+# Processor-only counting does not download the model weights.
+-r requirements-data.txt
+transformers==4.51.3
+tokenizers==0.21.1

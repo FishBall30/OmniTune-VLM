@@ -60,9 +60,17 @@ flowchart LR
 
 ## 当前真实验证
 
-2026-12-09 在 Windows / Python 3.12.10 / PyTorch 2.15.0+cpu 环境：**35 项测试通过**，包括数据管线、视频真实编码/解码及 `exercises/`。新增回归覆盖复制文件跨分区泄漏、视频图文保序、GSM8K 最终数值判分与任意 SFT/DPO adapter 的导出基座检查。Ruff 通过；60 条合成图像的清洗、独立划分、混合和合成视频抽帧集成运行通过。日志见 [experiments](experiments/README.md)。CI 状态以顶部实际运行链接为准；Docker 与 Linux GPU profile 尚未执行验证。
+**真实数据处理已执行：**取得 ChartQA 800 条、GSM8K 400 条、LLaVA 通用图文 133 条，共 1,333 条。最终按关联资产隔离为训练 1,083 / 验证 100 / 测试 150 条；训练记录全部通过真实 Qwen processor 计数，共 245,643 个完整输入 Token，无记录超过 2,048。A/B 混合文件已经生成：B 实际输入 Token 比例为 **59.981% / 20.021% / 19.998%**，有放回采样，1,083 个唯一训练记录扩为 4,361 条。它证明数据混合执行成功，**不证明训练收益**。通用图文只取得计划 400 张中的 133 张；首批/成功下载切片不代表完整数据分布，CLIP 过滤尚未执行。详情与哈希见 [真实数据记录](experiments/2026-12-09-real-data-results.json)。原始图像、问答与权重不上传仓库。
+
+2026-12-09 在 Windows / Python 3.12.10 / PyTorch 2.15.0+cpu 环境：**46 项测试通过**，包括数据管线、视频真实编码/解码及 `exercises/`。回归覆盖复制文件跨分区泄漏、视频图文保序、GSM8K 最终数值判分、SFT/DPO 导出基座检查，以及多候选采样参数、种子、候选身份与人工审核门禁。Ruff 通过；60 条合成图像的清洗、独立划分、混合和合成视频抽帧集成运行通过。日志见 [experiments](experiments/README.md)。CI 状态以顶部实际运行链接为准；Docker 与 Linux GPU profile 尚未执行验证。
+
+另有 [1条真实视频资产的独立试验](experiments/2026-12-09-real-video-pilot.json)：NASA 科学可视化动画实际抽取12帧，保留来源与资产哈希。标注仅由助手查看部分帧，未获人工训练批准，未混入上述冻结分区；原规划100–200段视频目标未完成。
+
+该视频的 [真实长度预算对比](experiments/2026-12-09-video-token-budget.json) 中，12帧为 **3,843 Token**，超2,048被排除；0/24/60秒三帧候选为 **1,053 Token**。这证明帧预算会直接影响可接受输入长度；不证明三帧保留了任务所需全部信息，两版都尚未批准训练。
 
 本机 GPU 是 RTX 5070 Ti Laptop 12227 MiB，但当前 PyTorch 是 CPU 构建；未安装 Linux DeepSpeed 环境。云端训练还需要可访问的 Linux GPU 主机。总预算上限 120 元，在取得实际报价后使用 `scripts.preflight --hourly-cny ...` 计算可用时长；仓库脚本不租用实例、不充值，也不默认调用收费 API。
+
+本机 CUDA 试跑准备在可用系统 RAM 仅 **0.397 GiB** 时停止，尚未安装 CUDA Torch 或下载模型权重；约 11.7 GiB 空闲显存不能补足模型加载所需的主机内存。原始结果见 [资源门槛记录](experiments/2026-12-09-local-gpu-attempt.json)。BGE/CLIP 等小模型也可在 CPU 执行，但当前实测内存不足，尚未完成它们的质量验证。
 
 ## 面试时可以展示什么
 

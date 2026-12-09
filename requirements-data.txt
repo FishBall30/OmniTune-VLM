@@ -1,0 +1,6 @@
+# Verified real-data ingestion profile, isolated from the Agent UI environment.
+-r requirements.txt
+datasets==3.6.0
+pyarrow==20.0.0
+pandas==2.2.3
+huggingface-hub==0.31.4

@@ -1,0 +1,34 @@
+{
+  "review_date": "2026-12-09",
+  "purpose": "Local bounded public training-slice acquisition and data-pipeline validation; no model training",
+  "third_party_assets_published": false,
+  "redistribution_claim": "No claim that underlying chart imagery may be freely relicensed or redistributed. Assets remain Git-ignored.",
+  "limits": {"requested_chartqa_rows": 800, "requested_gsm8k_rows": 400, "dataset_transfer_budget_bytes": 1000000000, "per_download_timeout_seconds": 300},
+  "sources": [
+    {
+      "dataset": "HuggingFaceM4/ChartQA",
+      "revision": "b605b6e08b57faf4359aeb2fe6a3ca595f99b6c5",
+      "split": "train",
+      "card": "https://huggingface.co/datasets/HuggingFaceM4/ChartQA/raw/b605b6e08b57faf4359aeb2fe6a3ca595f99b6c5/README.md",
+      "card_license": "gpl-3.0",
+      "original_license": "https://raw.githubusercontent.com/vis-nlp/ChartQA/main/LICENSE",
+      "card_sha256": "b472dec95769eeda282ccb070b2820b80035f2be5181547d10ed300772adc666",
+      "original_license_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "first_training_shard_bytes": 219024215,
+      "selection": "first 800 streaming rows, no shuffled or representative-sample claim"
+    },
+    {
+      "dataset": "openai/gsm8k",
+      "revision": "740312add88f781978c0658806c59bc2815b9866",
+      "configuration": "main",
+      "split": "train",
+      "card": "https://huggingface.co/datasets/openai/gsm8k/raw/740312add88f781978c0658806c59bc2815b9866/README.md",
+      "card_license": "mit",
+      "original_license": "https://raw.githubusercontent.com/openai/grade-school-math/master/LICENSE",
+      "card_sha256": "a17e882503578c9e324560630e31017617714ee025c87cf4fea6fd916895f3c1",
+      "original_license_sha256": "86bbb73e855821d7c401912fd4bf82e34313e6e3b6fd6f909f2b6cc9e209a53b",
+      "training_shard_bytes": 2306545,
+      "selection": "first 400 streaming rows, no shuffled or representative-sample claim"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "total": 1333,
+  "splits": {
+    "train": 1083,
+    "validation": 100,
+    "test": 150
+  },
+  "processor": {
+    "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+    "max_pixels": 262144,
+    "cutoff_len": 2048,
+    "counted_training_records": 1083,
+    "excluded_long_records": 0,
+    "total_input_tokens": 245643,
+    "by_source": {
+      "domain": {
+        "records": 666,
+        "input_tokens": 135986,
+        "minimum_tokens": 101,
+        "maximum_tokens": 378
+      },
+      "general": {
+        "records": 96,
+        "input_tokens": 43806,
+        "minimum_tokens": 356,
+        "maximum_tokens": 522
+      },
+      "text": {
+        "records": 321,
+        "input_tokens": 65851,
+        "minimum_tokens": 94,
+        "maximum_tokens": 459
+      }
+    },
+    "input_vs_supervision": "Processor-expanded complete input tokens, NOT LLaMA-Factory assistant-only supervised tokens",
+    "model_weights_downloaded": false
+  },
+  "mixtures": {
+    "pure": {
+      "mode": "tokens",
+      "target_budget": 1000000,
+      "actual_budget": 1000083,
+      "target_ratios": {
+        "domain": 1.0,
+        "general": 0.0,
+        "text": 0.0
+      },
+      "actual_ratios": {
+        "domain": 1.0
+      },
+      "sample_count": 4902,
+      "unique_ids": 666,
+      "replacement_sampling": true,
+      "input_sha256": "79b793beb88b1c1b0942499d5a5ad8886bbb79b0f699348754b440ba7e7aa13d",
+      "config_sha256": "758af6ea8e7239a093ebe00b48bb7a821901fbde171a197bc4aa56fe518a653e",
+      "output_sha256": "ea8e9947baaca437757fdec8984a3546f64122f7093dfe1e647d6a9e423f5b4f"
+    },
+    "balanced": {
+      "mode": "tokens",
+      "target_budget": 1000000,
+      "actual_budget": 1000526,
+      "target_ratios": {
+        "domain": 0.6,
+        "general": 0.2,
+        "text": 0.2
+      },
+      "actual_ratios": {
+        "domain": 0.5998095002028933,
+        "general": 0.20020769075466305,
+        "text": 0.19998280904244367
+      },
+      "sample_count": 4361,
+      "unique_ids": 1083,
+      "replacement_sampling": true,
+      "input_sha256": "79b793beb88b1c1b0942499d5a5ad8886bbb79b0f699348754b440ba7e7aa13d",
+      "config_sha256": "7dbd4183761f810c604bdb333f0c0fe22fc3186b738f6469702c951769db13c8",
+      "output_sha256": "6da18942c892860be8f0761cdc0c3060ee7e39318a697e6ebe7be2393efa8c04"
+    }
+  }
+}
