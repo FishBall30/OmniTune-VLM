@@ -84,6 +84,25 @@ python -m scripts.train configs/stage1_align.yaml --set dataset_dir=data/process
 
 后续阶段也显式传入同一 `dataset_dir`。迁移到 Linux 时，JSON 中的 Windows 图像绝对路径必须映射至实际目标目录，并重验原始资产哈希、记录 ID 和分区交集；不能把本机 dry-run 通过当作远端路径或训练已通过。三源分区已冻结，之前的两源分区只是中间处理记录，不能用于后续对照。
 
+### Windows 数据如何迁移到 Linux 而不重新划分
+
+`data_pipeline.relocate_assets` 分成源端 manifest 和目标端校验两步。它只重写 `images` 路径，保留所有其他字段、JSONL行序和图像次序；不重新划分或重新标注。先在源端生成**私有**清单（含原本机路径，不上传公开 Git）：
+
+```powershell
+python -m data_pipeline.relocate_assets manifest data/splits/real_three_source_20261209 --old-root "$PWD/data/raw" --output data/processed/transfer_manifest.json --file train.jsonl --file validation.jsonl --file test.jsonl --file train_counted.jsonl
+```
+
+将输入 JSONL、私有清单和所引用的原始资产经已授权渠道复制到目标主机，资产须保留相对 `data/raw` 的目录结构。此工具本身不联网、不 SSH、不上传数据。在 Linux 上使用实际目标路径，例如：
+
+```bash
+python -m data_pipeline.relocate_assets relocate /srv/omnitune/incoming_splits --manifest /srv/omnitune/transfer_manifest.json --new-root /srv/omnitune/raw --output-dir /srv/omnitune/relocated_splits
+python -m scripts.materialize /srv/omnitune/relocated_splits data/processed/relocated
+```
+
+所有被引用资产的 SHA256、字节数和源 JSONL 哈希必须与源端清单一致；越界路径、指向根外的符号链接、缺资产、坏哈希、旧输出目录都会失败。若在同一台机器验证复制，可加 `--copy-assets`；目标资产目录也必须全新且位于原资产根之外。检查失败保留已有证据，换新目录重试，不用覆盖开关。
+
+2026-12-10 已在本机将 **933 个资产、44,295,166 字节**复制到全新目录，冻结 train/validation/test 仍为 **1,083/100/150**；附带的 `train_counted.jsonl` 是同一训练集的计数版本，不是新增1,083条独立数据。原文件字节与非路径字段、顺序均保持，见 [实际迁移记录](../experiments/2026-12-10-data-relocation.json)。Windows 源路径的跨平台解释有回归测试；尚未在远端 Linux/GPU 主机实跑。迁移后的 processor/训练模板仍需独立核验，不能把资产哈希一致写成训练已经通过。
+
 ```bash
 python -m scripts.train configs/stage1_align.yaml --dry-run
 python -m scripts.record_run --label stage1-audit -- python -m scripts.audit_training configs/stage1_align.yaml experiments/stage1-audit.json

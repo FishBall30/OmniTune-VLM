@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "status": "verified",
+  "asset_count": 933,
+  "asset_bytes": 44295166,
+  "assets_copied": true,
+  "source_manifest_sha256": "97e80a565e9ca99565dd7d5ff28d00029e5540d2f5b9c66348d8e07667522518",
+  "files": {
+    "train.jsonl": {
+      "records": 1083,
+      "source_sha256": "fd3f2571d7894cb41156802efeb76e73cf1e3a4e9d1bdb9c6391f37671cad2cb",
+      "output_sha256": "8bf07c70020021338ac9284186128d4d43af13b18300d3948a049ec720de73dd",
+      "identity_sha256": "75bf15c19318bfd72b376841c06706989d48b79c810ad95317cd7039b8f4cb71"
+    },
+    "validation.jsonl": {
+      "records": 100,
+      "source_sha256": "739e8f59155169714decf8e505ffd268cb4df6481596dc1d2a3994f0a826ea30",
+      "output_sha256": "36d367b991f1b2710ffddf2321d73bf13bdd104000de7e17ac376013c690899f",
+      "identity_sha256": "4aa796d5f22fcedea7913020a593042a6013df6ad4777926169bf2c9c28eb5f0"
+    },
+    "test.jsonl": {
+      "records": 150,
+      "source_sha256": "e5b57ac4053b147daf61714c15ae6ce2f4e62ac9d91e6e284b651ad7f71004a3",
+      "output_sha256": "e16cef0ba1fb32ebf384c1ab2b70ddee5e0dcafea228183b8fd5cd38dab51d5d",
+      "identity_sha256": "1ef31a3807dfd8c553826cad1c45004fe635d2994ec15536fece2915f017aaab"
+    },
+    "train_counted.jsonl": {
+      "records": 1083,
+      "source_sha256": "79b793beb88b1c1b0942499d5a5ad8886bbb79b0f699348754b440ba7e7aa13d",
+      "output_sha256": "f43d119fbc390e4398f60486b7d4eeeaaa273391cb18054ff1aca7eceaf83852",
+      "identity_sha256": "fd67c6edbde22620c639397fc7c30e556b4e729733bb25ac7d278492a7aabe6b"
+    }
+  },
+  "invariants": [
+    "all non-image-path fields and row order preserved",
+    "image order preserved",
+    "all mapped assets verified against SHA256",
+    "source JSONL files unchanged",
+    "no repartitioning or training performed"
+  ],
+  "recorded_utc": "2026-12-10T00:34:51.738665+00:00",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.10",
+  "source_git_head": "d7eeb323e1942cf39ff090391db18ad55a16224f",
+  "source_worktree_dirty": true,
+  "source_sha256": {
+    "data_pipeline/relocate_assets.py": "46cfc34924c45aabda6117da583ffa55b1c9929b3001bb0bf85dd8171a4d64c2",
+    "tests/test_relocate_assets.py": "728cf48c9fa883182b2ab91af1349a18438a8805fc465d061c7c0b51fda6368a"
+  },
+  "command_templates": [
+    "python -m data_pipeline.relocate_assets manifest <frozen-splits> --old-root <source-asset-root> --output <private-manifest> --file train.jsonl --file validation.jsonl --file test.jsonl --file train_counted.jsonl",
+    "python -m data_pipeline.relocate_assets relocate <frozen-splits> --manifest <private-manifest> --new-root <new-local-assets> --output-dir <new-local-splits> --copy-assets",
+    "python -m scripts.materialize <new-local-splits> <new-local-training-data>",
+    "python -m scripts.train configs/stage1_align.yaml --set dataset_dir=<new-local-training-data> --set model_revision=66285546d2b821cf421d4f5eb2576359d3770cd3 --dry-run"
+  ],
+  "observed_exit_codes": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "command_paths_redacted": true,
+  "materialize_and_stage1_dry_run": "passed; no model loaded",
+  "unique_dataset_records": 1333,
+  "train_counted_is_duplicate_representation": true,
+  "limitations": [
+    "Executed local Windows-to-Windows copy; no remote Linux host contacted.",
+    "Cross-platform Windows-path parsing is covered by regression tests, not a completed remote transfer.",
+    "No GPU, model weights, training, or repartitioning.",
+    "Source/target assets and private transfer manifest stay in ignored directories."
+  ]
+}

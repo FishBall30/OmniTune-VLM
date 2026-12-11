@@ -19,6 +19,8 @@ Only completed commands belong in the observed-results column. A prepared config
 | 2026-12-09 independent video pilot | [source and extraction](2026-12-09-real-video-pilot.json) | One approximately 60-second NASA visualization; 12 timestamped frames | Not live footage, not yet human-approved, not added to frozen training data |
 | 2026-12-09 video budget | [actual processor costs](2026-12-09-video-token-budget.json) | 12 frames: 3,843 tokens, excluded at 2,048; 3 frames: 1,053 tokens, within limit | A length check, not evidence of answer quality; both versions unapproved for training |
 | Stage 1 / Exp A / Exp B / DPO / VLMEvalKit | No run yet | Pending | Requires accessible Linux CUDA and the remaining data/review prerequisites |
+| 2026-12-10 portable data | [relocation evidence](2026-12-10-data-relocation.json) | 933 assets / 44,295,166 bytes copied and verified; frozen 1,083 / 100 / 150 split unchanged | Local Windows copy; remote Linux transfer not performed |
+| 2026-12-10 integrated relocation tests | [log](runs/20261210T003612Z_44fbd898/output.log) | 58 passed, 1 skipped | Windows symlink privilege unavailable; Linux CI exercises that case |
 
 Use `python -m scripts.record_run --label meaningful-name --input path/to/input -- command args...` to preserve a run. The manifest records the Git HEAD and dirty state before execution plus hashes of relevant source/config inputs. An uncommitted initial run is explicitly identifiable as such; the later commit may contain that evidence but must not retrospectively change its recorded source version. Review logs for secrets/private material before publishing. Never backdate commits or generate empty activity commits.
 
