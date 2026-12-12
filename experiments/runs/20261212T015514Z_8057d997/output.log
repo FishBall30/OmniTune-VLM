@@ -1,0 +1,20 @@
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+{"split": "train_counted", "id": "chartqa:b605b6e0:285", "source": "domain", "truncated": false}
+{"split": "train_counted", "id": "chartqa:b605b6e0:273", "source": "domain", "truncated": false}
+{"split": "train_counted", "id": "chartqa:b605b6e0:395", "source": "domain", "truncated": false}
+{"split": "train_counted", "id": "llava:000000353881", "source": "general", "truncated": false}
+{"split": "train_counted", "id": "llava:000000008064", "source": "general", "truncated": false}
+{"split": "train_counted", "id": "llava:000000578369", "source": "general", "truncated": false}
+{"split": "train_counted", "id": "gsm8k:740312ad:399", "source": "text", "truncated": false}
+{"split": "train_counted", "id": "gsm8k:740312ad:9", "source": "text", "truncated": false}
+{"split": "train_counted", "id": "gsm8k:740312ad:335", "source": "text", "truncated": false}
+{"split": "validation", "id": "chartqa:b605b6e0:106", "source": "domain", "truncated": false}
+{"split": "validation", "id": "chartqa:b605b6e0:107", "source": "domain", "truncated": false}
+{"split": "validation", "id": "chartqa:b605b6e0:112", "source": "domain", "truncated": false}
+{"split": "validation", "id": "llava:000000023368", "source": "general", "truncated": false}
+{"split": "validation", "id": "llava:000000027005", "source": "general", "truncated": false}
+{"split": "validation", "id": "llava:000000037514", "source": "general", "truncated": false}
+{"split": "validation", "id": "gsm8k:740312ad:16", "source": "text", "truncated": false}
+{"split": "validation", "id": "gsm8k:740312ad:17", "source": "text", "truncated": false}
+{"split": "validation", "id": "gsm8k:740312ad:173", "source": "text", "truncated": false}
+{"rows": 18, "truncated": 0, "totals": {"train_counted/domain": {"records": 3, "input_tokens": 1124, "supervised_tokens": 22, "masked_tokens": 1102, "image_tokens": 971}, "train_counted/general": {"records": 3, "input_tokens": 1555, "supervised_tokens": 508, "masked_tokens": 1047, "image_tokens": 954}, "train_counted/text": {"records": 3, "input_tokens": 1325, "supervised_tokens": 931, "masked_tokens": 394, "image_tokens": 0}, "validation/domain": {"records": 3, "input_tokens": 752, "supervised_tokens": 15, "masked_tokens": 737, "image_tokens": 645}, "validation/general": {"records": 3, "input_tokens": 1276, "supervised_tokens": 339, "masked_tokens": 937, "image_tokens": 848}, "validation/text": {"records": 3, "input_tokens": 752, "supervised_tokens": 498, "masked_tokens": 254, "image_tokens": 0}}}

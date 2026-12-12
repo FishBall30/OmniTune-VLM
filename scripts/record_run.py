@@ -4,6 +4,7 @@ import datetime as dt
 import importlib.metadata
 import json
 import platform
+import re
 import subprocess
 import sys
 import time
@@ -21,6 +22,42 @@ def capture(command):
         return {"error": str(exc)}
 
 
+def environment_packages():
+    """Resolve metadata through this interpreter, without publishing installation paths.
+
+    system-site-packages can expose several distributions for the same package.
+    Enumeration order must not let a later system copy overwrite the distribution
+    selected by importlib.metadata.distribution(name).
+    """
+    visible = {}
+    for distribution in importlib.metadata.distributions():
+        name = distribution.metadata.get("Name")
+        if name:
+            normalized = re.sub(r"[-_.]+", "-", name).lower()
+            visible.setdefault(normalized, []).append({"name": name, "version": distribution.version})
+    packages, errors = {}, {}
+    for normalized in sorted(visible):
+        try:
+            selected = importlib.metadata.distribution(normalized)
+        except importlib.metadata.PackageNotFoundError:
+            # A distribution disappearing during capture is not a license to guess.
+            errors[normalized] = "PackageNotFoundError"
+            continue
+        name = selected.metadata.get("Name") or normalized
+        packages[name] = selected.version
+    return {
+        "packages": packages,
+        "duplicate_distributions": {name: candidates for name, candidates in sorted(visible.items())
+                                    if len(candidates) > 1},
+        "package_resolution_errors": errors,
+        "package_resolution_scope": (
+            "importlib.metadata.distribution(name) in the recorder interpreter. "
+            "Duplicate entries are visible metadata candidates, not active imports. "
+            "This does not attest imported module versions or a different command interpreter."
+        ),
+    }
+
+
 def run(command, label, evidence_dir="experiments/runs", inputs=(), timeout=None):
     if not command:
         raise ValueError("Missing command")
@@ -36,7 +73,7 @@ def run(command, label, evidence_dir="experiments/runs", inputs=(), timeout=None
             "git_head": capture(["git", "rev-parse", "HEAD"]),
             "git_status": capture(["git", "status", "--porcelain"]), "source_sha256": sources,
             "input_sha256": {str(p): sha256(p) for p in inputs},
-            "packages": {d.metadata["Name"]: d.version for d in importlib.metadata.distributions() if d.metadata.get("Name")},
+            **environment_packages(),
             "gpu": capture(["nvidia-smi", "--query-gpu=name,driver_version,memory.total", "--format=csv"])}
     write_json(directory / "manifest.json", meta)
     start = time.monotonic()

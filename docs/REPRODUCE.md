@@ -74,6 +74,8 @@ python -m data_pipeline.mix_dataset mix data/splits/train_counted.jsonl configs/
 
 `count_tokens` 记录 processor 完整输入长度，超 cutoff 记录写入 excluded 审计。它不是 LLaMA-Factory 模板完成后的 supervised Token 统计，实际比例还应由训练预处理审计复核。两个实验保持相同 token 总预算、训练种子、阶段起点和优化器设置；样本数可能不同，实际 step/epoch 与监督 Token 总量也必须报告。不能在不说明训练算力差异时声称严格等计算量消融。
 
+无需模型权重的上游预处理审计现已提供：`python -m scripts.audit_preprocessing --help`。它校验固定LF源码SHA后实际执行converter/template/mm_plugin/SFT processor，记录完整与截断后的输入/监督Token及视觉Token保留情况；已有1,083训练+100验证全量审计、128长度负对照、栅格差异探针与旧A/B监督预算重算，见[审计复现步骤](../experiments/2026-12-12-lf-preprocessing.md)。该入口不代替GPU上的`audit_training`、collator/位置ID和1步前反向验收。旧HF成本和LF成本不能混作同一数据版本，重新混合须用新输出路径。
+
 ## 5. 先审计，再跑单步，再扩大
 
 本机已经产出真实小切片：`data/splits/real_three_source_20261209` 和 `data/processed/real_three_source_20261209`，它们在 Git 忽略范围内，不会随 clone 下载。2026-12-09 已通过下列真实资产路径与配置预检（不加载模型、不训练）：

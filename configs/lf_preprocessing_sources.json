@@ -1,0 +1,21 @@
+{
+  "url": "https://codeload.github.com/hiyouga/LLaMA-Factory/zip/ca75f1edf3cb50343ed1c98605141c3e22075b5f",
+  "revision": "ca75f1edf3cb50343ed1c98605141c3e22075b5f",
+  "archive_bytes": 2768239,
+  "archive_sha256": "2985a7dce758fc6d3764386aa111480befe4641cc78e6cccd04d642e801d656a",
+  "files_sha256": {
+    "extras/constants.py": "f0c5d496cdcd0452e3744c5cedc0011e220b85d9e01105e5985167e28c55c23d",
+    "extras/logging.py": "0e5d6303a8bf4b70bb7556def4b937420d7135e83c42807be963c827f7ca3625",
+    "extras/packages.py": "d657c09ce186823eab1a152ac8ba2faf24f3a444676da5da721acc23eb9f93a4",
+    "extras/misc.py": "563501a3a966d83a329a8542ed85f2b257cdd530cf7c453cdd286351c220a1e8",
+    "data/data_utils.py": "0a3ea47c5804c0ed304757dc35626efc927a992788beb5a0cdac5672cf1d60d2",
+    "data/tool_utils.py": "4fed8d6ed7cb906e655f27322300dbb30b4aba0e8b8dc65fce82c04a351ccdd1",
+    "data/formatter.py": "513f3d2f256fa4819702ee7c62f00fd718df4fcd27fa4987d7dca4b699ee3226",
+    "data/mm_plugin.py": "0caaed657af66ca92191e4ae5ba292b7693efd362cae8c5054e439ca4b8d1c4b",
+    "data/template.py": "445fa2d95f010b7041c0a4474b5254fd51d84a331229ce6c5095e97a3dcac4eb",
+    "data/processor/processor_utils.py": "5452edcf5e9ea67bfec3369537d478d65d17adc3c925aa95fda7a12453038204",
+    "data/processor/supervised.py": "2741445b4da5a699246af4ab35dd05b0d6dd970bc77c6e6b33c333d6ad82ae53",
+    "data/converter.py": "3d88c71bb6bfe00bb511bf44c15dce09cded6a4837ade486e9983ae639d4688d",
+    "data/parser.py": "9f7f34a13235306afd12de3beeddc4ed8906e2b2403936deeaa0a5704e10b0ae"
+  }
+}

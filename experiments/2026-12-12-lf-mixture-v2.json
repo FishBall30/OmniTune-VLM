@@ -1,0 +1,61 @@
+{
+  "cost_version": "lf-v0.9.3-qwen2vl-262144-fullpool-20261212-v1",
+  "source_train_sha256": "79b793beb88b1c1b0942499d5a5ad8886bbb79b0f699348754b440ba7e7aa13d",
+  "audit_sha256": "2d7acb087e2aaf6a1d9e01479b442421e3c81017ec35dd4ea0f683d041c16465",
+  "script_sha256": "d51a6ed032300ed23b74219e6487da40a5a3772a4909a75c0161e7fad6852789",
+  "cost_file_sha256": "161c67a8bda98708cf49f0d804144b0be4047b7884d1f1eddc544954b2e25c96",
+  "training_records": 1083,
+  "same_ids_order_and_non_cost_fields": true,
+  "old_artifacts_overwritten": false,
+  "test_read": false,
+  "training_executed": false,
+  "sampling_denominator": "LF full input tokens; not supervised tokens",
+  "mixtures": {
+    "pure": {
+      "mode": "tokens",
+      "target_budget": 1000000,
+      "actual_budget": 1000206,
+      "target_ratios": {
+        "domain": 1.0,
+        "general": 0.0,
+        "text": 0.0
+      },
+      "actual_ratios": {
+        "domain": 1.0
+      },
+      "sample_count": 4894,
+      "unique_ids": 666,
+      "replacement_sampling": true,
+      "input_sha256": "161c67a8bda98708cf49f0d804144b0be4047b7884d1f1eddc544954b2e25c96",
+      "config_sha256": "758af6ea8e7239a093ebe00b48bb7a821901fbde171a197bc4aa56fe518a653e",
+      "output_sha256": "fd8128fc74f294e4028519f17875c987c70e597530c0bdf75f1a4f11812550aa",
+      "provenance_sha256": "58ecc24fa546b1d300b88b8ae47f9f88495aa2a4eb23f8604363fc691cf33444",
+      "cost_version": "lf-v0.9.3-qwen2vl-262144-fullpool-20261212-v1",
+      "supervised_tokens": 21778
+    },
+    "balanced": {
+      "mode": "tokens",
+      "target_budget": 1000000,
+      "actual_budget": 1000489,
+      "target_ratios": {
+        "domain": 0.6,
+        "general": 0.2,
+        "text": 0.2
+      },
+      "actual_ratios": {
+        "domain": 0.5997837057678795,
+        "general": 0.20022608944226272,
+        "text": 0.19999020478985777
+      },
+      "sample_count": 4348,
+      "unique_ids": 1083,
+      "replacement_sampling": true,
+      "input_sha256": "161c67a8bda98708cf49f0d804144b0be4047b7884d1f1eddc544954b2e25c96",
+      "config_sha256": "7dbd4183761f810c604bdb333f0c0fe22fc3186b738f6469702c951769db13c8",
+      "output_sha256": "f523ad84955a387e68128790e823b7e5147aa4acb9f020fcc629f5ce7ade6b56",
+      "provenance_sha256": "8874dafd3a29593896bb7cbdddd4f941704f76e4a1aae7af380acd227c7afc88",
+      "cost_version": "lf-v0.9.3-qwen2vl-262144-fullpool-20261212-v1",
+      "supervised_tokens": 188087
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "record_id": "llava:000000295853",
+  "input_sha256": "79b793beb88b1c1b0942499d5a5ad8886bbb79b0f699348754b440ba7e7aa13d",
+  "asset_sha256": "eb38efde5c35e95bb26afe80afdd9350ec915b5a5eaa5350a740dc18759a69b9",
+  "script_sha256": "66a03df2df8a18d71926865ae9b4e14c7394fb1fb5e51e0ed6ec0c20df763555",
+  "upstream_manifest_sha256": "1887c89c0edc3e2982ca00491e272f48c3677cc9b6772beabd6f19be4e7e32fa",
+  "original_width_height": [
+    423,
+    640
+  ],
+  "lf_regularized_width_height": [
+    416,
+    629
+  ],
+  "direct_grid_thw": [
+    [
+      1,
+      44,
+      28
+    ]
+  ],
+  "lf_grid_thw": [
+    [
+      1,
+      44,
+      30
+    ]
+  ],
+  "direct_visual_tokens": 308,
+  "lf_visual_tokens": 330,
+  "scope": "One real image: pinned LF regularization before Qwen smart resize changes patch grid; no model."
+}

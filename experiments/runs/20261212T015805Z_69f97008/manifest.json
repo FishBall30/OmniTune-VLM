@@ -1,0 +1,269 @@
+{
+  "run_id": "20261212T015805Z_69f97008",
+  "label": "Full frozen train and validation upstream LF label audit; test locked; no weights",
+  "status": "passed",
+  "started_utc": "2026-12-12T01:58:05.918416+00:00",
+  "command": [
+    "..\\.local\\data-venv\\Scripts\\python.exe",
+    "-m",
+    "scripts.audit_preprocessing",
+    "--lf-source",
+    "../.local/llamafactory-v093",
+    "--model-path",
+    "../.local/hf-data-cache/hub/models--Qwen--Qwen2.5-VL-3B-Instruct/snapshots/66285546d2b821cf421d4f5eb2576359d3770cd3",
+    "--model-revision",
+    "66285546d2b821cf421d4f5eb2576359d3770cd3",
+    "--input",
+    "data/splits/real_three_source_20261209/train_counted.jsonl",
+    "--input",
+    "data/splits/real_three_source_20261209/validation.jsonl",
+    "--per-source",
+    "0",
+    "--output",
+    "experiments/2026-12-12-lf-preprocessing-full.json"
+  ],
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "git_head": {
+    "exit_code": 0,
+    "stdout": "1c2077c72bf0de430e46b8c039a5df335628c6f1",
+    "stderr": ""
+  },
+  "git_status": {
+    "exit_code": 0,
+    "stdout": "M README.md\n M docs/REPRODUCE.md\n M experiments/README.md\n M scripts/record_run.py\n?? configs/lf_preprocessing_sources.json\n?? experiments/2026-12-12-lf-preprocessing-sample.json\n?? experiments/2026-12-12-lf-preprocessing.md\n?? experiments/2026-12-12-lf-truncation-negative.json\n?? experiments/runs/20261212T015453Z_a161d8cf/\n?? experiments/runs/20261212T015514Z_8057d997/\n?? experiments/runs/20261212T015625Z_cc4cd3ad/\n?? scripts/audit_preprocessing.py\n?? tests/test_preprocessing_audit.py\n?? tests/test_record_environment.py",
+    "stderr": ""
+  },
+  "source_sha256": {
+    "data_pipeline\\build_dpo_pairs.py": "4e920d8f22a3f644aef1390e0f02fd6bdbe31ec28cff4176dc83f89fd219f5c0",
+    "data_pipeline\\clean_image_text.py": "4f7b0079cebc215aa077c087c459cd11efd4581d25cd4d1e2c87771d696ba72f",
+    "data_pipeline\\combine.py": "07b24d3e81088df957337a41274b93395c34ee6b5d2a82d7ed31a3bf7db2f96f",
+    "data_pipeline\\common.py": "0429243c3d953477c947147b897ec401dd67061d7925eb65e3cd95c66c10b0e3",
+    "data_pipeline\\count_tokens.py": "1d53afa6c1de7872a2821c1d7f7b39a861174c2d0bed86aba35745e0cd4a11fc",
+    "data_pipeline\\download_slices.py": "bb55920226e7bf01e461cf8681f820b8136b7fda8bf3c125fa23f774fb5527dc",
+    "data_pipeline\\generate_dpo_candidates.py": "ccd1e7e34dec6385914435eaa05fecbec081cd83d84bb67c5da11254d62981d2",
+    "data_pipeline\\import_llava.py": "84cf9b23c5b17500588019e8132b2e3684d1113b2f3ad7ddcb93ffe31c5f8787",
+    "data_pipeline\\mix_dataset.py": "7e28ef54ce8588acbd822b26bdbb20a91be093935086cbdefdfeef9ab67a068f",
+    "data_pipeline\\process_video.py": "432e60e845e6b91f9502688f7164c9da323573c428f1b33704a52200ed82150f",
+    "data_pipeline\\recaption.py": "dc5bb449d1d843bbd9a1d5358ca4fdad5b70c3fb39b9ed3bba53da3ef5bcfc8c",
+    "data_pipeline\\relocate_assets.py": "46cfc34924c45aabda6117da583ffa55b1c9929b3001bb0bf85dd8171a4d64c2",
+    "data_pipeline\\__init__.py": "72009f75f1bbb74ec39bbd9c0ae8fe20e908e2308e606f8eb37960aa027302fb",
+    "scripts\\audit_preprocessing.py": "7950685f6b79bbfd85e0b16a607b4b89d104451c0f6cdcdaadee01436d16cd55",
+    "scripts\\audit_training.py": "c2d24ef00f28367b9a1704d3b376486121c852bef2454ae0d632b0f3dbb233fc",
+    "scripts\\export_model.py": "e60b9746a6ab8236c606a632e5a9fdd11f5112af70bf6f21cb2aa98d5e51a315",
+    "scripts\\materialize.py": "e72b18d2a5be47325f02fde4ed03fbddae3db45c66047bde9320332b83cad820",
+    "scripts\\preflight.py": "4d4bed6b6bf039094503e0f7f2cbdd57dd6a195c4695ddd2dd9fc458977e5072",
+    "scripts\\record_run.py": "c21990e1230376d4abb77c97a4ec8409b635b46f8b7445e57d464ace4df2a10c",
+    "scripts\\smoke.py": "ddf4539df93d18bf8ccbebab8c9dc937918886c16ff9c74dd0baa6368cbdbbaa",
+    "scripts\\train.py": "fc5e5fd3c89e91a7e3feb14c10937a01ac7895ab2b24a8b2ae1368d59ccd3530",
+    "scripts\\vlmeval_config.py": "3b95a6ed8fadf108061a831736ea61ac40eea3ea91d2a2b9c3ab0dc5577cca49",
+    "scripts\\__init__.py": "3eb8ce499bdc79d97e4950533639e1ddbd04ef700285c408fa2ce8e059aa2949",
+    "eval\\eval_summary.py": "cf82c4ad23e573a6e64967cdff780a9f98faacbec7e769bf126a6f11f07fc8b8",
+    "eval\\predict.py": "4e25dcf47490304d9d5779464863256b82ccd7230d85afdad5483dcf5fb6f3e3",
+    "eval\\__init__.py": "3bf7a9a727de5694010af082d6ab99b5f7b666365ebc56ec6ce623679edc38c2",
+    "tests\\test_candidate_sampling.py": "722cfba993ce6932228acf39b63f466f8a9822b1504d33e37795cdbd7ad14a44",
+    "tests\\test_pipeline.py": "f9895e2d271fa362716fd7371b9f86fc9c9e2bea756491c6da118296931a956e",
+    "tests\\test_preprocessing_audit.py": "a83d1a0dc7d5e6345ab3b49d7694b80470a72fc80097c66d0e2c1675926b5cd4",
+    "tests\\test_record_environment.py": "7e139eef1b868ba3598385ad730db2e1f2250dfb968755d5750b017717f7bc02",
+    "tests\\test_relocate_assets.py": "728cf48c9fa883182b2ab91af1349a18438a8805fc465d061c7c0b51fda6368a",
+    "exercises\\algorithms.py": "52c06e0306912036277b526ba3b3356e5547ab04287634a5e7027e4e57130165",
+    "exercises\\day1_primitives.py": "93d4127e1a02b42d170d225fbe0a1a3ab34bf3827f8d626fd61e1748c0915bfc",
+    "exercises\\test_algorithms.py": "9e6d393c5392c3bb79b2c7bff04cb5a396b56e92be1b856beca398d6f798a02e",
+    "exercises\\test_primitives.py": "e6c9a904599408033aea95f6182be078a27d4a9ddca59a7d8eb668723c7fb17e",
+    "exercises\\__init__.py": "5a8ee65dfe5ac5e3e11147b193d4a1d5f418c59c71b39eb1f27146b926bf636a",
+    "configs\\data_mix_balanced.yaml": "7dbd4183761f810c604bdb333f0c0fe22fc3186b738f6469702c951769db13c8",
+    "configs\\data_mix_pure.yaml": "758af6ea8e7239a093ebe00b48bb7a821901fbde171a197bc4aa56fe518a653e",
+    "configs\\stage1_align.yaml": "8333c3c49448a7ae154d6e5b405d81849ec7d49a26205d017055988c95f9543c",
+    "configs\\stage2_sft.yaml": "d45b56a0d5cf54b360029fe1cc15e8d886c05cda426aa6ab98abbddee0d09abc",
+    "configs\\stage3_dpo.yaml": "a8ade0829dcf4a0fe22e912fb2bce29fde94045dd1ddaa00d8269eede3750483",
+    "configs\\lf_preprocessing_sources.json": "1887c89c0edc3e2982ca00491e272f48c3677cc9b6772beabd6f19be4e7e32fa",
+    "configs\\deepspeed\\ds_z2_config.json": "ff4ddff75800fafb0681f91c6392b06ad7cdd49b824b304a684a977ea345639a",
+    "configs\\deepspeed\\ds_z3_config.json": "105703ef1ed9985d78d8d2da486a11de08e08432b46905cc1e1cf74a0958b41b",
+    "scripts\\bootstrap_train.sh": "1e0e10d06edb7d7499a6756ea72b7650dd57a994681bd21e22501993109415bf",
+    "scripts\\export_sft.sh": "a85b227d427cc5e172807e855e656bd0805581b9e087363c6bbb10c40eb76567",
+    "scripts\\run_eval.sh": "e8fc9fc8ec843f852071d7fe8ce5c46167fb92a7ec1e92a67d0378c9061c2055",
+    "scripts\\run_stage1.sh": "428e39cee8cdcb1bec2600b759cc7bd0d0fd99abe71f6b737b07e51c98a2a0fb",
+    "scripts\\run_stage2.sh": "21787b219c9285c253c3e449519df0052c1dfd7c4d3c3ca7e80237bb98e7d80d",
+    "scripts\\run_stage3_dpo.sh": "a0041642b56fa86dcc5d19e5c3cc775ce4ebd1147fc4e278f351229b4bcf3421"
+  },
+  "input_sha256": {
+    "configs/lf_preprocessing_sources.json": "1887c89c0edc3e2982ca00491e272f48c3677cc9b6772beabd6f19be4e7e32fa",
+    "data/splits/real_three_source_20261209/train_counted.jsonl": "79b793beb88b1c1b0942499d5a5ad8886bbb79b0f699348754b440ba7e7aa13d",
+    "data/splits/real_three_source_20261209/validation.jsonl": "739e8f59155169714decf8e505ffd268cb4df6481596dc1d2a3994f0a826ea30"
+  },
+  "packages": {
+    "accelerate": "1.7.0",
+    "aiohappyeyeballs": "2.7.1",
+    "aiohttp": "3.14.5",
+    "aiosignal": "1.4.0",
+    "anyio": "4.16.0",
+    "attrs": "26.1.0",
+    "certifi": "2026.11.20",
+    "charset-normalizer": "3.5.3",
+    "click": "8.5.1",
+    "cloudpickle": "3.1.3",
+    "colorama": "0.4.6",
+    "contourpy": "1.4.0",
+    "cycler": "0.12.1",
+    "datasets": "3.6.0",
+    "dill": "0.3.8",
+    "faiss-cpu": "1.10.0",
+    "filelock": "4.4.0",
+    "fonttools": "4.68.0",
+    "frozenlist": "1.8.0",
+    "fsspec": "2025.3.0",
+    "h11": "0.16.0",
+    "hf-xet": "1.8.2",
+    "httpcore2": "2.18.1",
+    "httpx2": "2.18.1",
+    "huggingface-hub": "0.31.4",
+    "idna": "3.21",
+    "ImageHash": "4.3.2",
+    "Jinja2": "3.1.6",
+    "joblib": "1.6.0",
+    "kiwisolver": "1.5.1",
+    "MarkupSafe": "3.0.4",
+    "matplotlib": "3.11.2",
+    "mpmath": "1.3.0",
+    "multidict": "7.2.1",
+    "multiprocess": "0.70.16",
+    "networkx": "3.7",
+    "numpy": "1.26.4",
+    "opencv-python-headless": "4.11.0.86",
+    "packaging": "26.4",
+    "pandas": "2.2.3",
+    "peft": "0.15.2",
+    "pillow": "11.2.1",
+    "pip": "25.0.1",
+    "propcache": "0.5.4",
+    "pyarrow": "20.0.0",
+    "pyparsing": "3.3.3",
+    "python-dateutil": "4.0.0",
+    "pytz": "2026.6",
+    "PyWavelets": "1.10.0",
+    "PyYAML": "6.0.2",
+    "regex": "2026.12.8",
+    "requests": "2.34.2",
+    "safetensors": "0.8.0",
+    "scikit-learn": "1.6.1",
+    "scipy": "1.17.1",
+    "sentence-transformers": "3.4.1",
+    "setuptools": "84.2.1",
+    "sympy": "1.14.0",
+    "threadpoolctl": "3.8.0",
+    "tokenizers": "0.21.1",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "tqdm": "4.70.1",
+    "transformers": "4.51.3",
+    "truststore": "0.10.5",
+    "typing_extensions": "4.16.0",
+    "tzdata": "2026.6",
+    "urllib3": "2.8.0",
+    "xxhash": "4.1.0",
+    "yarl": "1.25.1"
+  },
+  "duplicate_distributions": {
+    "filelock": [
+      {
+        "name": "filelock",
+        "version": "4.4.0"
+      },
+      {
+        "name": "filelock",
+        "version": "4.2.10"
+      }
+    ],
+    "fsspec": [
+      {
+        "name": "fsspec",
+        "version": "2025.3.0"
+      },
+      {
+        "name": "fsspec",
+        "version": "2026.9.0"
+      }
+    ],
+    "numpy": [
+      {
+        "name": "numpy",
+        "version": "1.26.4"
+      },
+      {
+        "name": "numpy",
+        "version": "2.5.4"
+      }
+    ],
+    "packaging": [
+      {
+        "name": "packaging",
+        "version": "26.4"
+      },
+      {
+        "name": "packaging",
+        "version": "26.3"
+      }
+    ],
+    "pillow": [
+      {
+        "name": "pillow",
+        "version": "11.2.1"
+      },
+      {
+        "name": "pillow",
+        "version": "13.0.0"
+      }
+    ],
+    "pip": [
+      {
+        "name": "pip",
+        "version": "25.0.1"
+      },
+      {
+        "name": "pip",
+        "version": "25.0.1"
+      }
+    ],
+    "python-dateutil": [
+      {
+        "name": "python-dateutil",
+        "version": "4.0.0"
+      },
+      {
+        "name": "python-dateutil",
+        "version": "4.0.0"
+      }
+    ],
+    "typing-extensions": [
+      {
+        "name": "typing_extensions",
+        "version": "4.16.0"
+      },
+      {
+        "name": "typing_extensions",
+        "version": "4.16.0"
+      }
+    ],
+    "tzdata": [
+      {
+        "name": "tzdata",
+        "version": "2026.6"
+      },
+      {
+        "name": "tzdata",
+        "version": "2026.6"
+      }
+    ]
+  },
+  "package_resolution_errors": {},
+  "package_resolution_scope": "importlib.metadata.distribution(name) in the recorder interpreter. Duplicate entries are visible metadata candidates, not active imports. This does not attest imported module versions or a different command interpreter.",
+  "gpu": {
+    "exit_code": 0,
+    "stdout": "name, driver_version, memory.total [MiB]\nNVIDIA GeForce RTX 5070 Ti Laptop GPU, 591.86, 12227 MiB",
+    "stderr": ""
+  },
+  "exit_code": 0,
+  "elapsed_seconds": 67.125,
+  "finished_utc": "2026-12-12T01:59:13.616889+00:00",
+  "output_sha256": "e438b161e607a3c83aaf88f7cf12d26c4bb92313eb4fab333b82a04b1ba4758e"
+}

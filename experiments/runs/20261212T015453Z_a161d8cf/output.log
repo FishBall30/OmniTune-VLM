@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "<WORKSPACE>\OmniTune-VLM\scripts\audit_preprocessing.py", line 175, in <module>
+    main()
+  File "<WORKSPACE>\OmniTune-VLM\scripts\audit_preprocessing.py", line 95, in main
+    modules = load_verified_upstream(a.lf_source, manifest)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<WORKSPACE>\OmniTune-VLM\scripts\audit_preprocessing.py", line 37, in load_verified_upstream
+    loaded = {str(Path(module.__file__).relative_to(base)).replace("\\", "/")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<USER_HOME>\AppData\Local\Python\pythoncore-3.12-64\Lib\pathlib.py", line 682, in relative_to
+    raise ValueError(f"{str(self)!r} is not in the subpath of {str(other)!r}")
+ValueError: '<WORKSPACE>\\OmniTune-VLM\\..\\.local\\llamafactory-v093\\src\\llamafactory\\extras\\constants.py' is not in the subpath of '..\\.local\\llamafactory-v093\\src\\llamafactory'
