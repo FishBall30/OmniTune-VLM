@@ -8,3 +8,4 @@ experiments/2026-12-12*.json -text
 experiments/2026-12-12*.log -text
 experiments/runs/20261212*/manifest.json -text
 experiments/runs/20261212*/output.log -text
+configs/lf_preprocessing_sources.json -text
